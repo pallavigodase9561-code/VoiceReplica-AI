@@ -1,8 +1,34 @@
+<div align="center">
+
 # VoiceReplica AI (VoiceGuard)
 
 **AI-Powered Real-Time Voice Integrity & Impersonation Protection**
 
-An Android application built with **Kotlin** and **Jetpack Compose** designed to detect AI voice cloning, caller impersonation, and multilingual social-engineering scams in real time. The Android project (`com.voiceguard`) is housed under [`android/`](android/) and built for **Smart India Hackathon 2026 — Problem Statement 26104**.
+![VoiceReplica AI — VoiceGuard Animated Banner](docs/images/voiceguard-banner.svg)
+
+*Smart India Hackathon 2026 — Problem Statement 26104*
+
+</div>
+
+---
+
+## App Screenshots
+
+<div align="center">
+
+| Splash Screen (Dark) | Splash Screen (Alliance) |
+| :---: | :---: |
+| <img src="docs/screenshots/splash-dark.jpg" width="260" alt="VoiceGuard Dark Splash Screen" /> | <img src="docs/screenshots/splash-alliance.jpg" width="260" alt="VoiceGuard Alliance Splash Screen" /> |
+| **Protection Dashboard** | **Forensic Acoustic Analysis** |
+| <img src="docs/screenshots/dashboard.jpg" width="260" alt="VoiceGuard Protection Dashboard" /> | <img src="docs/screenshots/acoustic-analysis.jpg" width="260" alt="Forensic Acoustic Analysis Verdict" /> |
+
+</div>
+
+---
+
+## Overview
+
+An Android application built with **Kotlin** and **Jetpack Compose** designed to detect AI voice cloning, caller impersonation, and multilingual social-engineering scams in real time. The Android project (`com.voiceguard`) is housed under [`android/`](android/).
 
 ---
 
@@ -39,6 +65,120 @@ An Android application built with **Kotlin** and **Jetpack Compose** designed to
 
 ---
 
+## Directory Structure
+
+```text
+VoiceReplica-AI/
+├── .gitignore
+├── LICENSE
+├── README.md
+├── docs/
+│   ├── images/
+│   │   └── voiceguard-banner.svg
+│   └── screenshots/
+│       ├── acoustic-analysis.jpg
+│       ├── dashboard.jpg
+│       ├── splash-alliance.jpg
+│       └── splash-dark.jpg
+└── android/
+    ├── build.gradle.kts
+    ├── gradle.properties
+    ├── gradlew
+    ├── gradlew.bat
+    ├── settings.gradle.kts
+    ├── gradle/
+    │   ├── libs.versions.toml
+    │   └── wrapper/
+    │       ├── gradle-wrapper.jar
+    │       └── gradle-wrapper.properties
+    └── app/
+        ├── build.gradle.kts
+        └── src/
+            └── main/
+                ├── AndroidManifest.xml
+                ├── res/
+                │   ├── drawable/
+                │   │   ├── ic_aicte_logo.xml
+                │   │   ├── ic_certin_logo.xml
+                │   │   ├── ic_dot_logo.xml
+                │   │   ├── ic_npci_logo.xml
+                │   │   └── voiceguard_app_logo.jpg
+                │   └── values/
+                │       └── strings.xml
+                └── java/
+                    └── com/
+                        └── voiceguard/
+                            ├── MainActivity.kt
+                            ├── VoiceGuardApplication.kt
+                            ├── data/
+                            │   ├── local/
+                            │   │   ├── PreferencesManager.kt
+                            │   │   ├── VoiceGuardDatabase.kt
+                            │   │   ├── dao/
+                            │   │   │   └── VoiceGuardDao.kt
+                            │   │   └── entity/
+                            │   │       └── Entities.kt
+                            │   └── repository/
+                            │       └── VoiceGuardRepository.kt
+                            ├── domain/
+                            │   ├── model/
+                            │   │   └── DomainModels.kt
+                            │   ├── nlu/
+                            │   │   └── IndicSocialEngineeringClassifier.kt
+                            │   └── risk/
+                            │       └── RiskFusionEngine.kt
+                            ├── simulator/
+                            │   ├── CallSimulatorEngine.kt
+                            │   └── DemoAttackScenarios.kt
+                            ├── telecom/
+                            │   ├── RealCallManager.kt
+                            │   └── TelecomIntegration.kt
+                            └── ui/
+                                ├── components/
+                                │   ├── DynamicRiskRing.kt
+                                │   ├── RiskFactorBar.kt
+                                │   └── ThreatTimelineView.kt
+                                ├── navigation/
+                                │   └── VoiceGuardNavigation.kt
+                                ├── theme/
+                                │   ├── Color.kt
+                                │   └── Theme.kt
+                                └── screens/
+                                    ├── api/
+                                    │   └── EnterpriseApiScreen.kt
+                                    ├── attacklab/
+                                    │   └── AttackLabScreen.kt
+                                    ├── auth/
+                                    │   └── LoginScreen.kt
+                                    ├── call/
+                                    │   ├── IncomingCallScreen.kt
+                                    │   └── VoiceCaptchaDialog.kt
+                                    ├── contacts/
+                                    │   └── ProtectedContactsScreen.kt
+                                    ├── dashboard/
+                                    │   └── DashboardScreen.kt
+                                    ├── database/
+                                    │   └── RoomDatabaseInspectorDialog.kt
+                                    ├── explain/
+                                    │   └── ExplainabilityDialog.kt
+                                    ├── history/
+                                    │   └── CallHistoryScreen.kt
+                                    ├── incidents/
+                                    │   ├── BlockchainExplorerDialog.kt
+                                    │   ├── CybercrimeDispatchDialog.kt
+                                    │   └── IncidentDetailScreen.kt
+                                    ├── onboarding/
+                                    │   └── OnboardingScreen.kt
+                                    ├── privacy/
+                                    │   └── PrivacyCenterScreen.kt
+                                    ├── reconstruction/
+                                    │   └── AttackReconstructionScreen.kt
+                                    └── splash/
+                                        └── SplashScreen.kt
+```
+
+---
+
 ## Tech Stack
 
 | Category | Technology |
@@ -50,48 +190,6 @@ An Android application built with **Kotlin** and **Jetpack Compose** designed to
 | Async | Kotlin Coroutines Android `1.8.1` |
 | Serialization | Gson `2.10.1` |
 | Android Build | AGP `8.9.0`, Gradle `8.11.1`, `minSdk 26`, `targetSdk 35`, `compileSdk 35` |
-
----
-
-## Project Structure
-
-```text
-VoiceReplica-AI/
-├── README.md
-├── .gitignore
-└── android/
-    ├── build.gradle.kts
-    ├── settings.gradle.kts
-    ├── gradle.properties
-    ├── gradlew / gradlew.bat
-    ├── gradle/
-    │   ├── libs.versions.toml
-    │   └── wrapper/
-    └── app/
-        ├── build.gradle.kts
-        └── src/main/
-            ├── AndroidManifest.xml
-            ├── res/
-            │   ├── drawable/          # Logos & app icons (AICTE, CERT-In, DoT, NPCI, VoiceGuard)
-            │   └── values/strings.xml
-            └── java/com/voiceguard/
-                ├── MainActivity.kt
-                ├── VoiceGuardApplication.kt
-                ├── data/
-                │   ├── local/         # Room DB, DAOs, Entities, PreferencesManager
-                │   └── repository/    # VoiceGuardRepository
-                ├── domain/
-                │   ├── model/         # Domain models & risk tiers
-                │   ├── nlu/           # IndicSocialEngineeringClassifier
-                │   └── risk/          # AndroidRiskFusionEngine
-                ├── simulator/         # CallSimulatorEngine & DemoAttackScenarios
-                ├── telecom/           # VoiceGuardCallScreeningService, CallStateReceiver, RealCallManager
-                └── ui/
-                    ├── components/    # DynamicRiskRing, RiskFactorBar, ThreatTimelineView
-                    ├── navigation/    # VoiceGuardNavHost & routes
-                    ├── screens/       # All Compose screens & dialogs
-                    └── theme/         # Colors & theme definitions
-```
 
 ---
 
